@@ -1,0 +1,232 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #a8763e; 
+    --secondary-color: #f7e9d7; 
+    --dark-text: #2c2c2c; 
+    --light-text: #ffffff; 
+    --accent-color: #d2691e; 
+    --poppins: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--poppins);
+    color: var(--dark-text);
+    line-height: 1.6;
+    background-color: #fcfafa; 
+}
+
+header {
+    background-color: var(--secondary-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header img{
+    width: 20px;
+}
+.arrumar{
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: end;
+}
+
+.direita{
+    padding-bottom: 0px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+nav li {
+    padding: 0 10px;
+}
+
+header a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding: 5px 0;
+}
+
+header a:hover {
+    color: var(--accent-color);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-color) !important;
+}
+
+.menu {
+    flex-grow: 1;
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+
+.esquerda { order: -1; }
+.direita { order: 1; }
+.menu li:not(:first-child):not(:last-child) {
+    margin-left: 20px;
+}
+.menu li:last-child {
+    margin-left: auto;
+}
+
+
+.destaque {
+    background-color: var(--secondary-color);
+    padding: 80px 30px;
+    text-align: center;
+}
+
+.destaque h1 {
+    font-size: 4em;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.destaque-resumo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1000px;
+    margin: 40px auto 0;
+}
+
+.destaque img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.destaque-resumo p {
+    font-size: 1.1em;
+    color: var(--dark-text);
+    max-width: 800px;
+    text-align: left;
+    padding: 0 20px;
+}
+
+
+.cardapio {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.cardapio h2 {
+    font-size: 2.5em;
+    color: var(--accent-color);
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.cardapio h3 {
+    font-size: 2rem;
+    color: var(--dark-text);
+    margin-top: 40px;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+}
+
+.cardapio h3::after {
+    content: '';
+    display: block;
+    width: 50%;
+    height: 3px;
+    background-color: var(--primary-color);
+    margin: 5px auto 0;
+    border-radius: 5px;
+}
+
+.cardapio > img {
+    width: 100%;
+    max-width: 900px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.card-food {
+    background-color: var(--light-text);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid var(--primary-color);
+}
+
+.card-food:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-food h4 {
+    font-size: 1.3rem;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.card-food p {
+    color: #555;
+    font-size: 0.95em;
+}
+
+
+footer {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    text-align: center;
+    padding: 20px;
+    font-weight: 300;
+}
+
+
+@media (min-width: 768px) {
+
+    .destaque-resumo {
+        flex-direction: row;
+        text-align: left;
+        gap: 40px;
+    }
+
+    .destaque img {
+        margin-bottom: 0;
+    }
+}
